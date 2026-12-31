@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>for คนเก่ง</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="for คนเก่ง 💗">
+<meta property="og:description" content="Happy New Year 2027 🎀">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap">
+<style>
+:root{--pink:#ffa9c6;--deep:#f0709c;--wine:#7d0f2c;--red:#b3123c;--cream:#fff5ea;--fur:#f3e2d0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--pink);color:var(--wine);font:17px/1.75 "IBM Plex Sans Thai Looped","Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,.num,button,.big{font-family:Mali,"IBM Plex Sans Thai Looped",sans-serif;font-weight:700}
+h1{font-size:clamp(40px,7.4vw,76px);line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.5vw,44px);line-height:1.4;margin:0 0 12px}
+p{margin:0}
+button{font-size:18px;min-height:52px;cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(5vw,18px)}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+.hero{position:relative;overflow:hidden;padding-block:clamp(28px,5vw,64px) clamp(70px,10vw,120px)}
+.petals{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"t v" "c v";column-gap:clamp(24px,6vw,80px);row-gap:28px}
+.t{grid-area:t;align-self:end}.v{grid-area:v;align-self:center}.c{grid-area:c;align-self:start}
+.t p{font-size:19px;margin-top:14px;max-width:30em}
+.cat{position:relative;width:100%;max-width:400px;margin:auto;padding-top:21%}
+.ears{position:absolute;top:0;left:0;width:100%;overflow:visible}
+.frame{position:relative;border:14px solid var(--fur);border-radius:44px;overflow:hidden;background:var(--wine);box-shadow:0 14px 0 var(--deep)}
+video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+#snd{position:absolute;right:12px;bottom:12px;background:var(--cream);border-radius:99px;font-size:15px;min-height:44px;padding:0 18px}
+.clock{display:flex;gap:10px;margin:8px 0 20px;max-width:430px}
+.clock div{flex:1;background:var(--cream);border-radius:20px;text-align:center;padding:10px 4px 8px;font-size:14px;line-height:1.4}
+.num{display:block;font-size:clamp(28px,5vw,40px);line-height:1.2;font-variant-numeric:tabular-nums;color:var(--red)}
+.big{font-size:22px;line-height:1.4}
+#boom{background:var(--red);color:#fff;border-radius:99px;padding:0 30px;box-shadow:0 6px 0 var(--wine)}
+#boom:active{transform:translateY(5px);box-shadow:0 1px 0 var(--wine)}
+#say{min-height:2em;margin-top:18px;font-weight:600}
+
+.letter{position:relative;background:var(--cream);padding-block:clamp(36px,6vw,72px) clamp(56px,8vw,100px)}
+.scal{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:26px;background:radial-gradient(circle at 26px 26px,var(--c) 25.5px,#0000 26px) 0 0/52px 26px repeat-x}
+.letter .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px clamp(24px,6vw,80px);align-items:center}
+.letter p+p{margin-top:1em}
+.letter .big{color:var(--red)}
+.hat{width:100%;max-width:340px;margin:auto;display:block}
+
+.cou{position:relative;background:var(--wine);color:var(--cream);padding-block:clamp(36px,6vw,72px)}
+.cou :focus-visible{outline-color:#fff}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin:26px 0}
+#list button{position:relative;display:grid;grid-template-columns:74px 1fr;align-items:center;text-align:left;padding:0;min-height:112px;background:var(--pink);color:var(--wine);border-radius:18px;overflow:hidden;line-height:1.45}
+#list button:nth-child(even){background:var(--cream)}
+#list svg{width:42px;margin:auto}
+#list span{padding:14px 16px;border-left:3px dashed var(--red);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+#list small{font:400 14px/1.5 "IBM Plex Sans Thai Looped",sans-serif}
+#list [aria-pressed=true]>*{opacity:.4}
+#list [aria-pressed=true]::after{content:"ใช้แล้ว";position:absolute;left:37px;top:50%;transform:translate(-50%,-50%) rotate(-12deg);white-space:nowrap;border:3px solid var(--red);border-radius:10px;padding:1px 7px;color:var(--red);background:var(--cream);font-size:15px}
+.end{font-size:clamp(24px,4vw,34px);text-align:center;padding-top:26px}
+@media(max-width:640px){
+.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "v" "c";row-gap:22px}
+.petals>.m{display:none}.t,.c{text-align:center}.t p{margin-inline:auto}.cat{max-width:310px}.clock{margin-inline:auto}
+.letter .wrap{grid-template-columns:minmax(0,1fr)}.hat{max-width:220px}
+}
+@media(prefers-reduced-motion:no-preference){
+.ears{animation:w 4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes w{0%,86%,100%{transform:none}90%{transform:rotate(-2deg)}95%{transform:rotate(2deg)}}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="fl"><g id="p5"><ellipse cy="-11" rx="8" ry="11"/><ellipse cy="-11" rx="8" ry="11" transform="rotate(72)"/><ellipse cy="-11" rx="8" ry="11" transform="rotate(144)"/><ellipse cy="-11" rx="8" ry="11" transform="rotate(216)"/><ellipse cy="-11" rx="8" ry="11" transform="rotate(288)"/></g><circle r="5" fill="#b3123c"/></g>
+<path id="ht" d="M0 14C-26-4-16-22-6-20-2-19 0-15 0-13 0-15 2-19 6-20 16-22 26-4 0 14Z"/>
+</defs></svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main>
+<section class="hero">
+<svg class="petals" aria-hidden="true" id="pet"></svg>
+<div class="wrap">
+<div class="t"><h1>Happy New Year 2027</h1><p>สวัสดีปีใหม่นะที่รัก ปีนี้ก็ยังอยากมีเธออยู่ข้าง ๆ เหมือนเดิม</p></div>
+<div class="v"><div class="cat">
+<svg class="ears" viewBox="0 0 400 130" aria-hidden="true">
+<path d="M34 128C22 66 36 14 62 10c26-3 66 40 84 86v34Z" fill="#f3e2d0"/><path d="M56 112C48 72 54 40 66 36c14-2 36 26 48 60Z" fill="#f0709c"/>
+<path d="M366 128C378 66 364 14 338 10c-26-3-66 40-84 86v34Z" fill="#f3e2d0"/><path d="M344 112C352 72 346 40 334 36c-14-2-36 26-48 60Z" fill="#f0709c"/>
+<g transform="translate(296 84) rotate(14)"><path d="M0 0C-22-42-70-48-76-20-82 14-66 42-44 36-24 32-8 16 0 0Z" fill="#b3123c"/><path d="M0 0C22-42 70-48 76-20 82 14 66 42 44 36 24 32 8 16 0 0Z" fill="#b3123c"/><path d="M-14 2C-34-8-54-8-70 0M14 2C34-8 54-8 70 0" stroke="#7d0f2c" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse rx="17" ry="20" fill="#7d0f2c"/><ellipse cx="-4" cy="-6" rx="6" ry="7" fill="#b3123c"/></g>
+</svg>
+<div class="frame"><video id="vid" src="us.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="วิดีโอของเราสองคน"></video><button id="snd">เปิดเสียง</button></div>
+</div></div>
+<div class="c">
+<p class="big" id="lab">อีกนิดเดียวจะปีใหม่แล้ว</p>
+<div class="clock" id="clock"><div><b class="num" id="cd">0</b>วัน</div><div><b class="num" id="ch">00</b>ชั่วโมง</div><div><b class="num" id="cm">00</b>นาที</div><div><b class="num" id="cs">00</b>วินาที</div></div>
+<button id="boom">จุดพลุหัวใจ</button>
+<p id="say" aria-live="polite">กดได้เรื่อย ๆ เลย มีคำอวยพรซ่อนอยู่</p>
+</div>
+</div></section>
+
+<section class="letter"><i class="scal" style="--c:var(--cream)"></i><div class="wrap">
+<svg class="hat" viewBox="0 0 340 300" aria-hidden="true">
+<path d="M40 190C30 226 30 262 52 268s36-30 34-78ZM300 190c10 36 10 72-12 78s-36-30-34-78Z" fill="#f0709c"/>
+<path d="M54 264c-6 14 4 20-2 32M286 264c6 14-4 20 2 32" stroke="#f0709c" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M46 190C34 96 56 26 112 14c40-8 82-8 118 0 56 12 76 82 64 176Z" fill="#ffa9c6"/><path d="M230 14c56 12 76 82 64 176h-46c14-70 12-140-18-176Z" fill="#f58db3"/>
+<path d="M-13-46h26v33h33v26H13v33h-26V13h-33v-26h33Z" transform="translate(156 92) rotate(32)" fill="#fff" stroke="#f3e2d0" stroke-width="5" stroke-linejoin="round"/>
+<path d="M6 186C10 150 80 142 170 142s160 8 164 44c3 32-62 26-164 26S3 218 6 186Z" fill="#f0709c"/><path d="M6 180C10 146 80 138 170 138s160 8 164 42c3 26-62 20-164 20S3 206 6 180Z" fill="#ffbdd3"/>
+</svg>
+<div><h2>ถึงคนเก่งของเรา 💗</h2>
+<p>ขอบคุณที่เข้ามาเป็นส่วนหนึ่งของปีนี้นะ ขอบคุณที่ทำให้มีเรื่องราวดี ๆ ให้ยิ้มได้อยู่เสมอ วันธรรมดาที่แสนธรรมดากลับกลายเป็นวันที่พิเศษขึ้นมาได้ แค่มีเธออยู่ด้วย</p>
+<p>ปีใหม่นี้เค้าขอให้เธอมีความสุขมาก ๆ สุขภาพแข็งแรง ยิ้มเยอะ ๆ ไม่ว่าจะเจอเรื่องอะไร ขอให้ผ่านมันไปได้ด้วยดี ขอให้ทุกสิ่งที่เธอตั้งใจไว้ค่อย ๆ สำเร็จ และมีแต่เรื่องดี ๆ เข้ามาในชีวิตนะ</p>
+<p>ส่วนคำขอของเค้ามีแค่ข้อเดียวเอง คืออยากมีเธออยู่ในทุก ๆ ปีต่อจากนี้ อยากเติบโตไปด้วยกัน มีเรื่องราวให้จดจำด้วยกันอีกเยอะ ๆ ไม่ว่าจะเป็นวันธรรมดาหรือวันที่ไม่ค่อยดี ก็อยากให้เรายังมีกันแบบนี้ไปเรื่อย ๆ</p>
+<p class="big">ขอบคุณที่เป็นเธอนะ รักเธอมาก ๆ เลยนะคนเก่ง 🤍</p>
+<p class="big">Happy New Year 2027 🎀</p></div>
+</div></section>
+
+<section class="cou"><div class="wrap">
+<h2>คูปองปีใหม่ของเธอ</h2><p>แตะเพื่อใช้ แล้วโชว์หน้าจอให้เค้าดูได้เลย แตะผิดก็แตะซ้ำเพื่อเอาคืนได้</p>
+<div id="list"></div>
+<p class="big end">ปี 2027 ฝากตัวด้วยนะที่รัก</p>
+</div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ดอกไม้พื้นหลัง: x%, y%, ขนาด, สี
+$('pet').innerHTML=[[3,23,1.4,0],[47,7,1.1,1,1],[97,25,1.6,0],[52,46,.9,0,1],[2,58,1,1],[98,62,1.2,1],[44,90,1.5,0,1],[5,88,1.2,0],[95,87,1.5,0]]
+.map(([x,y,s,c,m])=>`<svg class="${m?'m':''}" x="${x}%" y="${y}%" overflow="visible"><use href="#fl" transform="scale(${s}) rotate(${x*7})" fill="${c?'#ffd0e0':'#fff5ea'}"/></svg>`).join('');
+
+// คูปอง: แก้ข้อความตรงนี้ได้
+const cs=[['กอดแน่น ๆ 1 ครั้ง','ใช้ได้ทุกที่ ทุกเวลา'],['เลี้ยงของอร่อย 1 มื้อ','เธอเลือกร้านเองเลย'],['ไปเที่ยวด้วยกัน 1 วัน','เลือกที่มา เดี๋ยวพาไป'],['งอนได้ ง้อทันที','ไม่ถามว่าใครผิด'],['นวดไหล่ 15 นาที','สำหรับวันที่เหนื่อย'],['ดูหนังที่เธอเลือก','สัญญาว่าจะไม่หลับ']];
+let used=[];try{used=JSON.parse(localStorage.getItem('hny27'))||[]}catch{}
+$('list').innerHTML=cs.map(([a,b],i)=>`<button id="cp${i}" aria-pressed="${!!used[i]}"><svg viewBox="-22 -24 44 42" fill="#b3123c" aria-hidden="true"><use href="#ht"/></svg><span>${a}<small>${b}</small></span></button>`).join('');
+[...$('list').children].forEach((b,i)=>b.onclick=()=>{
+ used[i]=!used[i];b.setAttribute('aria-pressed',used[i]);
+ try{localStorage.setItem('hny27',JSON.stringify(used))}catch{}
+ if(used[i]){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26)}
+});
+
+// พลุหัวใจ
+const cv=$('sky'),g=cv.getContext('2d'),cols=['#b3123c','#fff5ea','#f0709c','#ffd95e'];let ps=[],on=false;
+const heart=new Path2D('M0 14C-26-4-16-22-6-20-2-19 0-15 0-13 0-15 2-19 6-20 16-22 26-4 0 14Z');
+function burst(x,y,n=60){
+ if(calm)return;
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2,k=(4+Math.random()*1.5)*n/60+1.5;
+  // ทรงหัวใจ
+  const hx=16*Math.sin(a)**3/16,hy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16;
+  ps.push({x,y,vx:hx*k,vy:hy*k,l:1,s:.25+Math.random()*.4,c:cols[i%4]})}
+ if(!on){on=true;last=performance.now();requestAnimationFrame(tick)}
+}
+let last=0;
+function tick(now){
+ const d=Math.min((now-last)/16.7,3),r=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;last=now;
+ if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+ for(const p of ps){p.x+=p.vx*d;p.y+=p.vy*d;p.vx*=.98**d;p.vy=p.vy*.98**d+.035*d;p.l-=.011*d;
+  if(p.l<=0)continue;
+  g.setTransform(r*p.s,0,0,r*p.s,p.x*r,p.y*r);g.globalAlpha=Math.min(1,p.l*2);g.fillStyle=p.c;g.fill(heart)}
+ g.globalAlpha=1;ps=ps.filter(p=>p.l>0);
+ if(ps.length)requestAnimationFrame(tick);else on=false;
+}
+function show(n){for(let i=0;i<n;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.4)),i*260)}
+const ws=['ขอให้ปีนี้ยิ้มเยอะกว่าปีที่แล้ว','ขอให้เงินเข้าบ่อยกว่าเงินออก','ขอให้ฝันดีทุกคืน ถ้ามีเค้าในฝันยิ่งดี','ขอให้ทุกเรื่องที่ตั้งใจสำเร็จหมดเลย','ขอให้กินเท่าไรก็ไม่อ้วน','ขอให้เราได้ฉลองปีใหม่ด้วยกันอีกหลาย ๆ ปี'];let w=0;
+$('boom').onclick=()=>{$('say').textContent=ws[w++%ws.length];show(3)};
+
+// เสียง
+const v=$('vid'),lbl=()=>$('snd').textContent=v.muted||v.paused?'เปิดเสียง':'ปิดเสียง';
+$('snd').onclick=()=>{v.muted=v.paused?false:!v.muted;v.play().catch(()=>{}).then(lbl);lbl()};
+v.play().catch(()=>{});
+
+// นับถอยหลังถึงเที่ยงคืนตามเวลาเครื่อง
+const T=new Date(2027,0,1).getTime();let was=null,tm;
+function clock(){
+ const s=Math.ceil((T-Date.now())/1000),z=n=>String(n).padStart(2,'0');
+ if(s<=0){$('clock').hidden=true;$('clock').style.display='none';$('lab').textContent='ปีใหม่แล้ว! ปีนี้ก็รักเธอเหมือนเดิม';$('boom').style.marginTop='14px';clearInterval(tm);show(was?9:3);return}
+ was=1;$('cd').textContent=Math.floor(s/86400);$('ch').textContent=z(Math.floor(s/3600)%24);$('cm').textContent=z(Math.floor(s/60)%60);$('cs').textContent=z(s%60);
+}
+tm=setInterval(clock,1000);clock();
+}
+</script></body></html>
